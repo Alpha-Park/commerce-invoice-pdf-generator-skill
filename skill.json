@@ -1,0 +1,43 @@
+{
+  "name": "commerce-invoice-pdf-generator-skill",
+  "description": "Invoice compilation and PDF layout generator skill. Evaluates itemized order lists, calculates regional tax (VAT/Sales Tax) dynamically, and compiles printable invoice summaries.",
+  "version": "1.0.0",
+  "author": "alphaparkinc",
+  "inputs": {
+    "merchant_info": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tax_id": { "type": "string" }
+      },
+      "required": ["name", "tax_id"]
+    },
+    "customer_info": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "state_code": { "type": "string" }
+      },
+      "required": ["name", "state_code"]
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "properties": {
+          "description": { "type": "string" },
+          "unit_price": { "type": "number" },
+          "quantity": { "type": "integer" }
+        },
+        "required": ["description", "unit_price", "quantity"]
+      }
+    }
+  },
+  "outputs": {
+    "subtotal": { "type": "number" },
+    "tax_amount": { "type": "number" },
+    "grand_total": { "type": "number" },
+    "formatted_invoice_text": { "type": "string" }
+  },
+  "prompt": "You are an invoice generation agent. Parse order listings, calculate applicable state tax rates, and return a clean, fully formatted text layout invoice."
+}
